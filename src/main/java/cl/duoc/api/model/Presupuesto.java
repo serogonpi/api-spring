@@ -1,8 +1,6 @@
 package cl.duoc.api.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -10,25 +8,20 @@ import lombok.NoArgsConstructor;
 @Table(name = "presupuestos")
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
 public class Presupuesto {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "El código es obligatorio")
-    @Column(nullable = false, unique = true, length = 50)
+    @Column(nullable = false, unique = true)
     private String codigo;
 
-    @NotBlank(message = "El nombre es obligatorio")
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false)
     private String nombre;
 
-    @Column(precision = 12, scale = 2)
-    private int montoMinimo;
-
-    @Column(precision = 12, scale = 2)
-    private int montoMaximo;
-
+    public Presupuesto(String codigo, String nombre) {
+        this.codigo = codigo;
+        this.nombre = nombre;
+    }
 }
